@@ -1,0 +1,370 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root,
+[data-theme="emerald"] {
+  --app-bg: linear-gradient(145deg, #071013 0%, #0b191e 52%, #0e1f26 100%);
+  --app-surface: #0f1f26;
+  --app-surface-alt: #0a151a;
+  --app-surface-hover: rgba(255, 255, 255, 0.045);
+  --app-header-bg: rgba(9, 20, 25, 0.92);
+  --app-border: rgba(255, 255, 255, 0.11);
+  --app-border-soft: rgba(255, 255, 255, 0.06);
+  --app-text: #f1f5f9;
+  --app-text-muted: #94a3b8;
+  --app-accent: #10b981;
+  --app-accent-strong: #059669;
+  --app-accent-soft: rgba(16, 185, 129, 0.16);
+  --app-accent-text: #6ee7b7;
+  --app-highlight: #fbbf24;
+  --app-sidebar: linear-gradient(180deg, #064e3b 0%, #065f46 42%, #115e59 100%);
+  --app-sidebar-active-bg: #f8fafc;
+  --app-sidebar-active-text: #064e3b;
+  --app-input-bg: #081217;
+  --app-cta-bg: linear-gradient(90deg, #10b981 0%, #14b8a6 100%);
+  --app-cta-text: #042f2e;
+  --app-gold-bg: linear-gradient(90deg, #fbbf24 0%, #f59e0b 100%);
+  --app-gold-text: #1c1917;
+  --app-kpi-1: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+  --app-kpi-2: linear-gradient(135deg, #0284c7 0%, #0891b2 100%);
+  --app-kpi-3: linear-gradient(135deg, #d97706 0%, #ea580c 100%);
+  --app-kpi-4: linear-gradient(135deg, #be185d 0%, #e11d48 100%);
+  --app-hero: linear-gradient(115deg, #065f46 0%, #0f766e 50%, #155e75 100%);
+  --app-tab-active: linear-gradient(90deg, #10b981 0%, #0d9488 100%);
+  --app-tab-active-text: #042f2e;
+}
+
+[data-theme="sunset"] {
+  --app-bg: linear-gradient(145deg, #120b18 0%, #1c1026 55%, #24132b 100%);
+  --app-surface: #21152c;
+  --app-surface-alt: #160e1f;
+  --app-surface-hover: rgba(255, 255, 255, 0.05);
+  --app-header-bg: rgba(22, 13, 30, 0.92);
+  --app-border: rgba(255, 255, 255, 0.12);
+  --app-border-soft: rgba(255, 255, 255, 0.07);
+  --app-text: #fdf2f8;
+  --app-text-muted: #c4b5d0;
+  --app-accent: #f43f5e;
+  --app-accent-strong: #e11d48;
+  --app-accent-soft: rgba(244, 63, 94, 0.18);
+  --app-accent-text: #fda4af;
+  --app-highlight: #fbbf24;
+  --app-sidebar: linear-gradient(180deg, #881337 0%, #9d174d 45%, #581c87 100%);
+  --app-sidebar-active-bg: #fff1f2;
+  --app-sidebar-active-text: #881337;
+  --app-input-bg: #130b1b;
+  --app-cta-bg: linear-gradient(90deg, #fb7185 0%, #f59e0b 100%);
+  --app-cta-text: #1c0f13;
+  --app-gold-bg: linear-gradient(90deg, #fde047 0%, #f59e0b 100%);
+  --app-gold-text: #1c1917;
+  --app-kpi-1: linear-gradient(135deg, #be123c 0%, #db2777 100%);
+  --app-kpi-2: linear-gradient(135deg, #d97706 0%, #ea580c 100%);
+  --app-kpi-3: linear-gradient(135deg, #7e22ce 0%, #a21caf 100%);
+  --app-kpi-4: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
+  --app-hero: linear-gradient(115deg, #9f1239 0%, #be185d 52%, #7e22ce 100%);
+  --app-tab-active: linear-gradient(90deg, #f43f5e 0%, #f59e0b 100%);
+  --app-tab-active-text: #1c0f13;
+}
+
+[data-theme="light"] {
+  --app-bg: linear-gradient(145deg, #f1f5f9 0%, #ecfdf5 55%, #f0f9ff 100%);
+  --app-surface: #ffffff;
+  --app-surface-alt: #f8fafc;
+  --app-surface-hover: rgba(15, 23, 42, 0.035);
+  --app-header-bg: rgba(255, 255, 255, 0.94);
+  --app-border: #cbd5e1;
+  --app-border-soft: #e2e8f0;
+  --app-text: #0f172a;
+  --app-text-muted: #475569;
+  --app-accent: #059669;
+  --app-accent-strong: #047857;
+  --app-accent-soft: rgba(5, 150, 105, 0.12);
+  --app-accent-text: #047857;
+  --app-highlight: #b45309;
+  --app-sidebar: linear-gradient(180deg, #0f172a 0%, #064e3b 65%, #115e59 100%);
+  --app-sidebar-active-bg: #10b981;
+  --app-sidebar-active-text: #022c22;
+  --app-input-bg: #f8fafc;
+  --app-cta-bg: linear-gradient(90deg, #059669 0%, #0d9488 100%);
+  --app-cta-text: #ffffff;
+  --app-gold-bg: linear-gradient(90deg, #f59e0b 0%, #d97706 100%);
+  --app-gold-text: #ffffff;
+  --app-kpi-1: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+  --app-kpi-2: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+  --app-kpi-3: linear-gradient(135deg, #d97706 0%, #ea580c 100%);
+  --app-kpi-4: linear-gradient(135deg, #7c3aed 0%, #c026d3 100%);
+  --app-hero: linear-gradient(115deg, #065f46 0%, #0f766e 52%, #0e7490 100%);
+  --app-tab-active: linear-gradient(90deg, #059669 0%, #0d9488 100%);
+  --app-tab-active-text: #ffffff;
+}
+
+[data-theme="ocean"] {
+  --app-bg: linear-gradient(145deg, #060d1f 0%, #0a1630 55%, #0d1f42 100%);
+  --app-surface: #0f1d3a;
+  --app-surface-alt: #091326;
+  --app-surface-hover: rgba(255, 255, 255, 0.05);
+  --app-header-bg: rgba(9, 19, 38, 0.92);
+  --app-border: rgba(125, 211, 252, 0.16);
+  --app-border-soft: rgba(125, 211, 252, 0.08);
+  --app-text: #f0f9ff;
+  --app-text-muted: #93b4d8;
+  --app-accent: #38bdf8;
+  --app-accent-strong: #0284c7;
+  --app-accent-soft: rgba(56, 189, 248, 0.16);
+  --app-accent-text: #7dd3fc;
+  --app-highlight: #fbbf24;
+  --app-sidebar: linear-gradient(180deg, #1e3a8a 0%, #1d4ed8 50%, #0369a1 100%);
+  --app-sidebar-active-bg: #f0f9ff;
+  --app-sidebar-active-text: #1e3a8a;
+  --app-input-bg: #081122;
+  --app-cta-bg: linear-gradient(90deg, #38bdf8 0%, #3b82f6 100%);
+  --app-cta-text: #082f49;
+  --app-gold-bg: linear-gradient(90deg, #fbbf24 0%, #f59e0b 100%);
+  --app-gold-text: #1c1917;
+  --app-kpi-1: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+  --app-kpi-2: linear-gradient(135deg, #0891b2 0%, #0d9488 100%);
+  --app-kpi-3: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+  --app-kpi-4: linear-gradient(135deg, #6d28d9 0%, #2563eb 100%);
+  --app-hero: linear-gradient(115deg, #1e3a8a 0%, #0369a1 52%, #0e7490 100%);
+  --app-tab-active: linear-gradient(90deg, #38bdf8 0%, #2563eb 100%);
+  --app-tab-active-text: #082f49;
+}
+
+[data-theme="midnight"] {
+  --app-bg: linear-gradient(145deg, #0a0908 0%, #141210 55%, #1c1915 100%);
+  --app-surface: #1b1814;
+  --app-surface-alt: #12100d;
+  --app-surface-hover: rgba(251, 191, 36, 0.06);
+  --app-header-bg: rgba(18, 16, 13, 0.94);
+  --app-border: rgba(251, 191, 36, 0.18);
+  --app-border-soft: rgba(251, 191, 36, 0.09);
+  --app-text: #fefce8;
+  --app-text-muted: #b8aa90;
+  --app-accent: #f59e0b;
+  --app-accent-strong: #d97706;
+  --app-accent-soft: rgba(245, 158, 11, 0.16);
+  --app-accent-text: #fcd34d;
+  --app-highlight: #fbbf24;
+  --app-sidebar: linear-gradient(180deg, #1c1917 0%, #451a03 55%, #78350f 100%);
+  --app-sidebar-active-bg: #fbbf24;
+  --app-sidebar-active-text: #1c1917;
+  --app-input-bg: #0f0e0b;
+  --app-cta-bg: linear-gradient(90deg, #fbbf24 0%, #f59e0b 100%);
+  --app-cta-text: #1c1917;
+  --app-gold-bg: linear-gradient(90deg, #fde68a 0%, #f59e0b 100%);
+  --app-gold-text: #1c1917;
+  --app-kpi-1: linear-gradient(135deg, #b45309 0%, #d97706 100%);
+  --app-kpi-2: linear-gradient(135deg, #292524 0%, #57534e 100%);
+  --app-kpi-3: linear-gradient(135deg, #0f766e 0%, #065f46 100%);
+  --app-kpi-4: linear-gradient(135deg, #9f1239 0%, #be123c 100%);
+  --app-hero: linear-gradient(115deg, #451a03 0%, #92400e 52%, #b45309 100%);
+  --app-tab-active: linear-gradient(90deg, #fbbf24 0%, #f59e0b 100%);
+  --app-tab-active-text: #1c1917;
+}
+
+[data-theme="cyber"] {
+  --app-bg: linear-gradient(145deg, #09061a 0%, #120c2e 55%, #1a103d 100%);
+  --app-surface: #171033;
+  --app-surface-alt: #0f0a24;
+  --app-surface-hover: rgba(167, 139, 250, 0.08);
+  --app-header-bg: rgba(15, 10, 36, 0.92);
+  --app-border: rgba(167, 139, 250, 0.22);
+  --app-border-soft: rgba(167, 139, 250, 0.1);
+  --app-text: #f5f3ff;
+  --app-text-muted: #b4a7db;
+  --app-accent: #a855f7;
+  --app-accent-strong: #9333ea;
+  --app-accent-soft: rgba(168, 85, 247, 0.2);
+  --app-accent-text: #d8b4fe;
+  --app-highlight: #22d3ee;
+  --app-sidebar: linear-gradient(180deg, #4c1d95 0%, #6d28d9 48%, #a21caf 100%);
+  --app-sidebar-active-bg: #22d3ee;
+  --app-sidebar-active-text: #082f49;
+  --app-input-bg: #0c081e;
+  --app-cta-bg: linear-gradient(90deg, #22d3ee 0%, #a855f7 100%);
+  --app-cta-text: #0b0820;
+  --app-gold-bg: linear-gradient(90deg, #22d3ee 0%, #38bdf8 100%);
+  --app-gold-text: #082f49;
+  --app-kpi-1: linear-gradient(135deg, #7c3aed 0%, #c026d3 100%);
+  --app-kpi-2: linear-gradient(135deg, #0891b2 0%, #2563eb 100%);
+  --app-kpi-3: linear-gradient(135deg, #db2777 0%, #e11d48 100%);
+  --app-kpi-4: linear-gradient(135deg, #059669 0%, #0891b2 100%);
+  --app-hero: linear-gradient(115deg, #4c1d95 0%, #7c3aed 50%, #c026d3 100%);
+  --app-tab-active: linear-gradient(90deg, #22d3ee 0%, #a855f7 100%);
+  --app-tab-active-text: #0b0820;
+}
+
+[data-theme="crimson"] {
+  --app-bg: linear-gradient(145deg, #14080a 0%, #210c10 55%, #2a1015 100%);
+  --app-surface: #230f13;
+  --app-surface-alt: #17090c;
+  --app-surface-hover: rgba(244, 63, 94, 0.08);
+  --app-header-bg: rgba(23, 9, 12, 0.92);
+  --app-border: rgba(251, 113, 133, 0.19);
+  --app-border-soft: rgba(251, 113, 133, 0.09);
+  --app-text: #fff1f2;
+  --app-text-muted: #d6a4ab;
+  --app-accent: #fb7185;
+  --app-accent-strong: #e11d48;
+  --app-accent-soft: rgba(244, 63, 94, 0.2);
+  --app-accent-text: #fda4af;
+  --app-highlight: #fcd34d;
+  --app-sidebar: linear-gradient(180deg, #7f1d1d 0%, #9f1239 50%, #881337 100%);
+  --app-sidebar-active-bg: #fff1f2;
+  --app-sidebar-active-text: #881337;
+  --app-input-bg: #13070a;
+  --app-cta-bg: linear-gradient(90deg, #fb7185 0%, #e11d48 100%);
+  --app-cta-text: #ffffff;
+  --app-gold-bg: linear-gradient(90deg, #fbbf24 0%, #f59e0b 100%);
+  --app-gold-text: #1c1917;
+  --app-kpi-1: linear-gradient(135deg, #be123c 0%, #9f1239 100%);
+  --app-kpi-2: linear-gradient(135deg, #c2410c 0%, #ea580c 100%);
+  --app-kpi-3: linear-gradient(135deg, #b45309 0%, #d97706 100%);
+  --app-kpi-4: linear-gradient(135deg, #6d28d9 0%, #be185d 100%);
+  --app-hero: linear-gradient(115deg, #7f1d1d 0%, #be123c 52%, #e11d48 100%);
+  --app-tab-active: linear-gradient(90deg, #fb7185 0%, #e11d48 100%);
+  --app-tab-active-text: #ffffff;
+}
+
+[data-theme="lavender"] {
+  --app-bg: linear-gradient(145deg, #f5f3ff 0%, #ede9fe 52%, #fdf2f8 100%);
+  --app-surface: #ffffff;
+  --app-surface-alt: #f5f3ff;
+  --app-surface-hover: rgba(109, 40, 217, 0.05);
+  --app-header-bg: rgba(255, 255, 255, 0.94);
+  --app-border: #ddd6fe;
+  --app-border-soft: #ede9fe;
+  --app-text: #1e1b4b;
+  --app-text-muted: #5b5582;
+  --app-accent: #7c3aed;
+  --app-accent-strong: #6d28d9;
+  --app-accent-soft: rgba(124, 58, 237, 0.12);
+  --app-accent-text: #6d28d9;
+  --app-highlight: #be185d;
+  --app-sidebar: linear-gradient(180deg, #312e81 0%, #4c1d95 55%, #6d28d9 100%);
+  --app-sidebar-active-bg: #f5f3ff;
+  --app-sidebar-active-text: #4c1d95;
+  --app-input-bg: #faf9ff;
+  --app-cta-bg: linear-gradient(90deg, #7c3aed 0%, #ec4899 100%);
+  --app-cta-text: #ffffff;
+  --app-gold-bg: linear-gradient(90deg, #f59e0b 0%, #d97706 100%);
+  --app-gold-text: #ffffff;
+  --app-kpi-1: linear-gradient(135deg, #6d28d9 0%, #9333ea 100%);
+  --app-kpi-2: linear-gradient(135deg, #db2777 0%, #e11d48 100%);
+  --app-kpi-3: linear-gradient(135deg, #0284c7 0%, #4f46e5 100%);
+  --app-kpi-4: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+  --app-hero: linear-gradient(115deg, #4c1d95 0%, #7c3aed 52%, #db2777 100%);
+  --app-tab-active: linear-gradient(90deg, #7c3aed 0%, #9333ea 100%);
+  --app-tab-active-text: #ffffff;
+}
+
+[data-theme="sand"] {
+  --app-bg: linear-gradient(145deg, #fffbeb 0%, #fef3c7 45%, #f0fdfa 100%);
+  --app-surface: #ffffff;
+  --app-surface-alt: #fdfbf5;
+  --app-surface-hover: rgba(180, 83, 9, 0.05);
+  --app-header-bg: rgba(255, 253, 247, 0.94);
+  --app-border: #e5dcc5;
+  --app-border-soft: #efe9d8;
+  --app-text: #1c1917;
+  --app-text-muted: #57534e;
+  --app-accent: #0f766e;
+  --app-accent-strong: #0d9488;
+  --app-accent-soft: rgba(15, 118, 110, 0.12);
+  --app-accent-text: #0f766e;
+  --app-highlight: #b45309;
+  --app-sidebar: linear-gradient(180deg, #134e4a 0%, #0f766e 58%, #9a3412 100%);
+  --app-sidebar-active-bg: #fef3c7;
+  --app-sidebar-active-text: #134e4a;
+  --app-input-bg: #faf8f2;
+  --app-cta-bg: linear-gradient(90deg, #0f766e 0%, #d97706 100%);
+  --app-cta-text: #ffffff;
+  --app-gold-bg: linear-gradient(90deg, #f59e0b 0%, #ea580c 100%);
+  --app-gold-text: #ffffff;
+  --app-kpi-1: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+  --app-kpi-2: linear-gradient(135deg, #b45309 0%, #ea580c 100%);
+  --app-kpi-3: linear-gradient(135deg, #0369a1 0%, #0284c7 100%);
+  --app-kpi-4: linear-gradient(135deg, #be123c 0%, #d97706 100%);
+  --app-hero: linear-gradient(115deg, #134e4a 0%, #0f766e 50%, #c2410c 100%);
+  --app-tab-active: linear-gradient(90deg, #0f766e 0%, #0d9488 100%);
+  --app-tab-active-text: #ffffff;
+}
+
+@layer base {
+  html,
+  body {
+    background: var(--app-bg);
+    color: var(--app-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--app-accent);
+    outline-offset: 2px;
+  }
+}
+
+.rm-surface {
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+  color: var(--app-text);
+}
+
+.rm-surface-alt {
+  background-color: var(--app-surface-alt);
+  border-color: var(--app-border);
+}
+
+.rm-input {
+  background-color: var(--app-input-bg);
+  border: 1px solid var(--app-border);
+  color: var(--app-text);
+}
+
+.rm-input::placeholder {
+  color: var(--app-text-muted);
+  opacity: 0.72;
+}
+
+.rm-input:focus {
+  border-color: var(--app-accent);
+  outline: none;
+}
+
+.rm-muted {
+  color: var(--app-text-muted);
+}
+
+.rm-row:hover {
+  background-color: var(--app-surface-hover);
+}
+
+.rm-divider {
+  border-color: var(--app-border-soft);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
